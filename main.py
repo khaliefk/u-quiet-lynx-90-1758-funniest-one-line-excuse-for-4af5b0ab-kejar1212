@@ -89,6 +89,10 @@ def check(text):
         raise ValueError("entry must not be empty or only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip() or "\t" in text or "  " in text:
+        raise ValueError("entry must not have leading, trailing, tab, or double-space padding")
+    if any(ord(char) < 32 for char in text):
+        raise ValueError("entry must not contain control characters")
     if not 1 <= len(text) <= 200:
         raise ValueError("entry must be 1 to 200 characters")
     return text
